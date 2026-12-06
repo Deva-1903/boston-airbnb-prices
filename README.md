@@ -9,7 +9,7 @@
 ## Folder layout
 
 ```
-proposal.pdf / proposal.tex   Proposal (due Dec 8)
+proposal.pdf / proposal.tex   Proposal (submitted)
 WORKPLAN.md                   Task split, checklists, timeline
 R/                            One script per analysis (owner in each file's header)
 data/                         Raw and cleaned data (made by R/00_get_data.R)
