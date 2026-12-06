@@ -1,0 +1,14 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+report/main.pdf
+# R / OS
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store

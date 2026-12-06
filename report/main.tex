@@ -1,0 +1,52 @@
+% main.tex -- assembled by Deva Anand. Each section lives in sections/ and is owned by one person.
+% Build from this folder:  pdflatex main.tex   (or compile on Overleaf with figures/ uploaded alongside)
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{verbatim}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+
+% Figure example (two side by side):
+% \begin{figure}[H]\centering
+%   \includegraphics[width=0.48\textwidth]{05_anova_boxplot.pdf}\hfill
+%   \includegraphics[width=0.48\textwidth]{05_anova_qq.pdf}
+%   \caption{...}
+% \end{figure}
+
+\title{How Do Boston Airbnb Prices Relate to Guest Capacity, Host Status, and Neighborhood?}
+\author{Deva Anand \and Kaushik Parthasarathy \and Romasha Guin}
+\date{STAT 501, Fall 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_data}
+
+\section{Analysis}
+\input{sections/03a_regression}
+\input{sections/03b_superhost_ci}
+\input{sections/03c_proportion_ci}
+\input{sections/03d_anova}
+\input{sections/03e_chisq}
+
+\input{sections/04_conclusions}
+
+% Code appendix (not counted in the page limit)
+\clearpage
+\appendix
+\section{R Code}
+\small
+\subsection*{00\_get\_data.R}       \verbatiminput{../R/00_get_data.R}
+\subsection*{01\_descriptive.R}     \verbatiminput{../R/01_descriptive.R}
+\subsection*{02\_regression.R}      \verbatiminput{../R/02_regression.R}
+\subsection*{03\_superhost\_ci.R}   \verbatiminput{../R/03_superhost_ci.R}
+\subsection*{04\_proportion\_ci.R}  \verbatiminput{../R/04_proportion_ci.R}
+\subsection*{05\_anova.R}           \verbatiminput{../R/05_anova.R}
+\subsection*{06\_chisq.R}           \verbatiminput{../R/06_chisq.R}
+
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries STAT 501 Project Proposal}\\[4pt]
+  {\large Boston Airbnb Listing Prices}\\[4pt]
+  Fall 2026
+\end{center}
+
+\vspace{6pt}
+
+\textbf{Team Roster}
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item Deva Anand
+  \item Kaushik Parthasarathy
+  \item Romasha Guin
+\end{itemize}
+
+\textbf{Proposal}
+
+We will analyze Boston Airbnb listing data from Inside Airbnb
+(\url{https://insideairbnb.com}, September 19, 2026 snapshot), in which each row
+is one listing (4,368 listings). Variables include nightly price, neighborhood,
+room type, number of guests accommodated, minimum nights required, and whether
+the host is a Superhost. Before analysis, we will remove listings with no listed
+price and listings priced above \$1,000 per night. Our research question is: how
+does the nightly price of Boston Airbnb listings relate to guest capacity, host
+status, and neighborhood? We will use simple linear regression to relate price to
+the number of guests accommodated, a 95\% confidence interval for the difference
+in mean price between Superhost and non-Superhost listings, and one-way ANOVA
+with Tukey multiple comparisons to compare mean price across Boston's five
+largest neighborhoods (Dorchester, Downtown, Back Bay, Roxbury, and South End).
+We will also use a chi-square test for the relationship between room type
+(entire home vs.\ private room) and Superhost status, and a 95\% confidence
+interval for the proportion of listings that require stays of 30 nights or more.
+We will check assumptions for each method. All analysis will be done in R.
+
+\end{document}
