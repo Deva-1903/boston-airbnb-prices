@@ -1,3 +1,57 @@
 % 03a_regression.tex -- Owner: Deva Anand
 % Regression: price vs. accommodates (~0.6 page incl. figures).
+% Numbers come from R/02_regression.R.
 \subsection{Price and Guest Capacity (Linear Regression)}
+
+Do listings that hold more guests charge more per night? The explanatory
+variable is the number of guests a listing accommodates, and the response is
+nightly price. Price is described in Section~2 (Figure~\ref{fig:data}, left).
+Guest capacity is also right-skewed (Figure~\ref{fig:data}, right): the mean is
+3.52 guests and the median is 2, with a standard deviation of 2.57 and a range
+of 1 to 16. Two guests is by far the most common size (1,404 listings, 41\%).
+
+The scatterplot (Figure~\ref{fig:reg}, left) shows a positive, roughly linear
+trend with a lot of spread; the correlation is $r = 0.498$. The least-squares
+line is
+\[
+  \widehat{\text{price}} = 158.98 + 36.17 \times \text{accommodates}.
+\]
+Each additional guest a listing holds is associated with a \$36.17 higher mean
+nightly price, with a 95\% confidence interval of \$34.05 to \$38.28. A test of
+$H_0\!: \beta_1 = 0$ against $H_a\!: \beta_1 \neq 0$ gives $t = 33.50$ on
+3,397 degrees of freedom, $p < 0.001$, so there is very strong evidence that
+price rises with capacity. Even so, capacity explains only about a quarter of
+the variation in price ($R^2 = 0.248$). For example, the estimated mean price of
+a four-guest listing is \$303.65 (95\% CI \$298.13 to \$309.18). The intercept
+(a listing for zero guests) has no practical meaning.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.32\textwidth]{02_scatter.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{02_residuals.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{02_qq.pdf}
+  \caption{Price against guests accommodated with the least-squares line
+  (left; points jittered sideways), residuals against fitted values (middle),
+  and normal Q-Q plot of the residuals (right).}
+  \label{fig:reg}
+\end{figure}
+
+\textbf{Assumption checks.} \emph{Linearity:} mean price rises steadily up to
+about 10 guests, but the line overestimates the largest listings; the 132
+listings for 10 or more guests have an average residual of $-\$99$ (our
+\$1,000 cap may contribute to this). \emph{Independence:} questionable, since
+many hosts run several listings and likely price them alike (Section~2).
+\emph{Equal variance:} violated. The residual plot (Figure~\ref{fig:reg}, middle) fans out: the residual
+standard deviation is \$57 for one-guest listings, \$145 for two-guest listings,
+and about \$200 for five to eight guests. \emph{Normality:} the Q-Q plot (Figure~\ref{fig:reg}, right) bends
+upward on the right, so the residuals are right-skewed. With 3,399 listings the
+slope estimate is still reliable, but because of the unequal spread the
+standard error, interval, and p-value above should be read as approximate.
+The model is especially poor for single listings: the 95\% prediction interval
+for one four-guest listing runs from $-\$13$ to \$620, which includes impossible
+negative prices.
+
+In short, larger listings cost more, by roughly \$36 per extra guest, but
+capacity alone leaves most of the variation in price unexplained. Because the
+data are observational, this does not mean adding a bed would raise a listing's
+price; larger listings also differ in other ways (for example, almost all
+listings for 10 or more guests are entire homes).

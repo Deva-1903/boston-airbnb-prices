@@ -30,11 +30,11 @@ At the end of the semester we each rate each other's contributions, so I've give
 ## What each analysis must include (from the handout)
 
 **Linear regression (me)**
-- [ ] Graph of each variable separately (histogram of price, bar chart/histogram of `accommodates`)
-- [ ] Descriptive statistics of both variables
-- [ ] Scatterplot
-- [ ] Correlation
-- [ ] Regression line with inference (slope test and CI) and assumption checks (residual plot, normal Q-Q plot)
+- [x] Graph of each variable separately (histogram of price, bar chart/histogram of `accommodates`)
+- [x] Descriptive statistics of both variables
+- [x] Scatterplot
+- [x] Correlation
+- [x] Regression line with inference (slope test and CI) and assumption checks (residual plot, normal Q-Q plot)
 
 **95% CI for difference in means, Superhost vs. not (Kaushik)**
 - [ ] Descriptive statistics for both groups

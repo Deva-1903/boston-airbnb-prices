@@ -1,3 +1,44 @@
 % 02_data.tex -- Owner: Deva Anand
 % What one unit is, variables, cleaning rules, descriptive plots (~0.8 page).
+% Numbers come from R/00_get_data.R and R/01_descriptive.R.
 \section{Data}
+
+Our data come from Inside Airbnb's snapshot of Boston, Massachusetts, taken on
+September 19, 2026 (\url{https://insideairbnb.com}, CC BY 4.0). Each case is one
+Airbnb listing in Boston on that date; the snapshot has 4,368 listings. We use
+these variables: nightly price in dollars (quantitative), the number of guests
+the listing accommodates (quantitative, 1 to 16), the minimum number of nights a
+guest must book (quantitative), room type (categorical: entire home/apartment,
+private room, hotel room, or shared room), whether the host is a Superhost
+(categorical, yes/no), and neighborhood (categorical, 25 neighborhoods).
+
+\textbf{Cleaning.} We removed the 882 listings (20.2\%) with no price, since
+price is our main response. We also removed the 87 listings priced above
+\$1,000 per night (2.5\% of priced listings), because these few extreme values
+would dominate the means and standard deviations. That leaves
+\textbf{3,399 listings}, which every analysis below uses. Choices that apply to
+only one analysis are described in that analysis.
+
+\textbf{Description.} Nightly price is strongly right-skewed
+(Figure~\ref{fig:data}, left): the mean is \$286.19 and the median is \$248.00,
+with a standard deviation of \$186.26. The middle half of listings cost between
+\$147.72 and \$378.52 (IQR \$230.80), and prices range from \$30.44 to
+\$1,000. Most listings are entire homes or apartments (2,326, 68.4\%) or
+private rooms (994, 29.2\%); hotel rooms (75) and shared rooms (4) are rare
+(Figure~\ref{fig:data}, right). Superhosts run 1,478 listings (43.5\%). For the
+ANOVA we use the five neighborhoods named in our proposal, the five largest in
+the full snapshot: Dorchester (482 listings after cleaning), Downtown (275),
+Back Bay (266), Roxbury (248), and South End (213). After cleaning, Brighton
+(224) has slightly more listings than South End, but we kept the neighborhoods
+we chose in advance. Listings are not fully independent: the 3,399 listings
+belong to 1,112 hosts, one host has 87 listings, and the ten largest hosts hold
+15.9\% of all listings.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.32\textwidth]{01_price_hist.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{01_room_type.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{02_accommodates_bar.pdf}
+  \caption{Nightly price (left), room type (middle), and number of guests
+  accommodated (right) for the 3,399 listings.}
+  \label{fig:data}
+\end{figure}
