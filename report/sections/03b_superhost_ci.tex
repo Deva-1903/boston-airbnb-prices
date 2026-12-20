@@ -1,3 +1,25 @@
 % 03b_superhost_ci.tex -- Owner: Kaushik Parthasarathy
 % 95% CI for difference in mean price, Superhost vs. not (~0.6 page).
+% Numbers come from R/03_superhost_ci.R.
 \subsection{Superhost vs.\ Non-Superhost Prices (CI for a Difference in Means)}
+
+Superhost listings are priced higher on average. The 1,478 Superhost listings
+have a mean nightly price of \$315.90 (median \$278.38, SD \$189.62), and the
+1,921 other listings have a mean of \$263.33 (median \$226.60, SD \$180.37), a
+difference of \$52.57 (Figure~\ref{fig:superhost}). A 95\% confidence interval
+(Welch, which does not assume equal variances) for the difference in mean
+price, Superhost minus non-Superhost, is \$39.98 to \$65.17. We are 95\%
+confident that the mean nightly price of Superhost listings is between about
+\$40 and \$65 higher. The interval does not include zero.
+
+\textbf{Assumption checks.} \emph{Independence:} questionable. Of the 3,399
+listings, 2,724 belong to a host with more than one listing, and all of a
+host's listings share the same Superhost status. The effective sample size is
+therefore smaller than 3,399, and the true interval is probably wider than the
+one reported. \emph{Sample size and shape:} both groups are right-skewed
+(sample skewness 1.01 and 1.28), but with more than 1,400 listings in each
+group the sampling distribution of each mean is close to normal.
+
+The difference does not show that becoming a Superhost raises a price. The
+data are observational, and the two groups may differ in the size, type, and
+location of their listings.
