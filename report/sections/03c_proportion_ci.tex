@@ -1,3 +1,32 @@
 % 03c_proportion_ci.tex -- Owner: Kaushik Parthasarathy
 % 95% CI for the proportion requiring 30+ nights (~0.5 page).
+% Numbers come from R/04_proportion_ci.R.
 \subsection{Listings Requiring 30+ Nights (CI for a Proportion)}
+
+About 15\% of listings require a stay of at least 30 nights. We dropped the 36
+listings with no recorded minimum stay, leaving 3,363, of which 502 require 30
+or more nights ($\hat p = 0.149$). The 95\% confidence interval is
+\[
+  \hat p \pm 1.96\sqrt{\frac{\hat p(1-\hat p)}{n}} = (0.137,\ 0.161).
+\]
+We are 95\% confident that the proportion of Boston listings requiring stays of
+30 nights or more is between 13.7\% and 16.1\%. In the sample, private rooms
+require such stays more often than entire homes (19.6\% vs.\ 13.5\%).
+Figure~\ref{fig:superhost} also shows that 588 listings (17.5\%) require exactly
+29 nights, just under our cutoff, so the proportion depends heavily on where
+the line is drawn: with a cutoff of 29 nights it would be about 32\%.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.32\textwidth]{03_superhost_boxplot.pdf}\hspace{0.08\textwidth}
+  \includegraphics[width=0.32\textwidth]{04_min_nights_bar.pdf}
+  \caption{Nightly price by Superhost status (left) and minimum nights required,
+  grouped (right).}
+  \label{fig:superhost}
+\end{figure}
+
+\textbf{Assumption checks.} There are 502 successes and 2,861 failures, both
+far above 10, so the normal approximation is appropriate. Independence is again
+questionable because one host's listings are likely to share a minimum stay.
+The data are also all listings on one date and not a random sample, so the
+interval should be read as describing the process that produces listings
+around that time.

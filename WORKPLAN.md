@@ -37,15 +37,15 @@ At the end of the semester we each rate each other's contributions, so I've give
 - [x] Regression line with inference (slope test and CI) and assumption checks (residual plot, normal Q-Q plot)
 
 **95% CI for difference in means, Superhost vs. not (Kaushik)**
-- [ ] Descriptive statistics for both groups
-- [ ] Graphs (side-by-side boxplots or histograms)
-- [ ] 95% CI for the difference in mean price, with assumption checks (independence, sample sizes, shape)
+- [x] Descriptive statistics for both groups
+- [x] Graphs (side-by-side boxplots or histograms)
+- [x] 95% CI for the difference in mean price, with assumption checks (independence, sample sizes, shape)
 
 **95% CI for a proportion, 30+ minimum nights (Kaushik)**
-- [ ] Graph (bar chart)
-- [ ] Descriptive statistics: what share of the sample requires 30+ nights
-- [ ] 95% CI for the proportion, with assumption checks (success/failure counts ≥ 10)
-- [ ] Drop the 39 listings with missing `minimum_nights` for this analysis only
+- [x] Graph (bar chart)
+- [x] Descriptive statistics: what share of the sample requires 30+ nights
+- [x] 95% CI for the proportion, with assumption checks (success/failure counts ≥ 10)
+- [x] Drop the 36 listings with missing `minimum_nights` for this analysis only
 
 **One-way ANOVA (Romasha)**
 - [ ] Neighborhoods, fixed in advance: Dorchester, Downtown, Back Bay, Roxbury, South End
