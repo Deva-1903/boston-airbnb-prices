@@ -48,18 +48,18 @@ At the end of the semester we each rate each other's contributions, so I've give
 - [x] Drop the 36 listings with missing `minimum_nights` for this analysis only
 
 **One-way ANOVA (Romasha)**
-- [ ] Neighborhoods, fixed in advance: Dorchester, Downtown, Back Bay, Roxbury, South End
-- [ ] Side-by-side boxplots
-- [ ] Assumption checks (independence, normality within groups, equal variance: largest SD / smallest SD < 2)
-- [ ] ANOVA F-test
-- [ ] If significant: Tukey multiple comparisons, output and explanation in dollars
+- [x] Neighborhoods, fixed in advance: Dorchester, Downtown, Back Bay, Roxbury, South End
+- [x] Side-by-side boxplots
+- [x] Assumption checks (independence, normality within groups, equal variance: largest SD / smallest SD < 2)
+- [x] ANOVA F-test
+- [x] If significant: Tukey multiple comparisons, output and explanation in dollars
 
 **Chi-square (Romasha)**
-- [ ] Use only "Entire home/apt" and "Private room" (drop the shared and hotel rooms, and say why)
-- [ ] Graph of each variable separately
-- [ ] Assumption check (all expected counts ≥ 5)
-- [ ] Chi-square test
-- [ ] If related: explanation and side-by-side bar chart
+- [x] Use only "Entire home/apt" and "Private room" (drop the shared and hotel rooms, and say why)
+- [x] Graph of each variable separately
+- [x] Assumption check (all expected counts ≥ 5)
+- [x] Chi-square test
+- [x] If related: explanation and side-by-side bar chart
 
 ---
 
