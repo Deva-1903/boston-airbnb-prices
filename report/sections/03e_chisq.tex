@@ -1,3 +1,24 @@
 % 03e_chisq.tex -- Owner: Romasha Guin
 % Chi-square: room type vs. Superhost (~0.6 page).
+% Numbers come from R/06_chisq.R.
 \subsection{Room Type and Superhost Status (Chi-Square Test)}
+
+Are Superhosts more common for some room types than others? We compare entire
+homes (2,326) with private rooms (994) and drop the 75 hotel and 4 shared rooms,
+which are too rare to say much about. That leaves 3,320 listings, 1,477 of them
+run by Superhosts (Figure~\ref{fig:chisq}).
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.25\textwidth]{06_room_type_bar.pdf}\hfill
+  \includegraphics[width=0.25\textwidth]{06_superhost_bar.pdf}\hfill
+  \includegraphics[width=0.25\textwidth]{06_side_by_side.pdf}
+  \caption{Room type (left), Superhost status (middle), and both together (right).}
+  \label{fig:chisq}
+\end{figure}
+
+\textbf{Test.} $H_0$: room type and Superhost status are independent; $H_a$: they
+are related. The smallest expected count is 442.2, far above 5, but independence
+of listings is questionable because all of a host's listings share one Superhost
+status. The test gives $\chi^2 = 20.38$ on 1 degree of freedom, $p < 0.001$, so
+the two are related. The difference is modest: Superhosts run 47.0\% of entire
+homes and 38.5\% of private rooms (Figure~\ref{fig:chisq}, right).

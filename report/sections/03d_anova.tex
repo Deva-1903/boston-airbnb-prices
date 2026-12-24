@@ -25,14 +25,6 @@ freedom, $p < 0.001$, so there is very strong evidence that mean price is not th
 same in all five neighborhoods. Neighborhood explains about 15\% of the variation
 in price.
 
-\begin{figure}[H]\centering
-  \includegraphics[width=0.48\textwidth]{05_anova_boxplot.pdf}\hfill
-  \includegraphics[width=0.48\textwidth]{05_anova_qq.pdf}
-  \caption{Nightly price by neighborhood (left) and normal Q-Q plots of price
-  within each neighborhood (right).}
-  \label{fig:anova}
-\end{figure}
-
 \textbf{Tukey comparisons.} At a 95\% family-wise confidence level, eight of the
 ten pairs differ significantly. The two that do not are Roxbury and Dorchester (a
 difference of \$1.07) and South End and Back Bay (\$3.19), which leaves three
@@ -44,3 +36,10 @@ smallest significant gap, Downtown over South End, is \$80.17 (95\% CI \$36.80 t
 Location clearly goes along with price, but these data are observational. The
 neighborhoods may also differ in the size and type of their listings, so we
 cannot say that location alone causes these gaps.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.42\textwidth]{05_anova_boxplot.pdf}\hfill
+  \includegraphics[width=0.42\textwidth]{05_anova_qq.pdf}
+  \caption{Nightly price (left) and normal Q-Q plots (right) by neighborhood.}
+  \label{fig:anova}
+\end{figure}

@@ -1,3 +1,19 @@
 % 04_conclusions.tex -- Owner: Romasha Guin
 % Summary, data concerns, other data sources, what we would do differently (~0.5 page).
 \section{Conclusions}
+
+Capacity, host status, and neighborhood are all related to price. Each extra guest
+goes with about \$36 more per night, Superhost listings average about \$53 more,
+and Downtown averages \$188 more than Dorchester, but none of these explains most
+of the variation alone. About 15\% of listings require 30 or more nights, and
+Superhosts are more common among entire homes.
+
+\textbf{Data concerns.} About 20\% of listings had no price, and they may differ
+from the rest. Prices are right-skewed. The ten largest hosts hold 16\% of
+listings, so listings are not independent and our intervals are probably too
+narrow. The data are observational and cover one date, not a random sample, so we
+cannot claim cause or speak for other seasons.
+
+\textbf{Next steps.} Listed prices are not what guests actually pay, so booking
+records would help, as would distance to transit. We would also fit one regression
+with all three factors, model log price, and account for shared hosts.
