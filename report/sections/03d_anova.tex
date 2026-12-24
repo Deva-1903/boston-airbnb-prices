@@ -1,3 +1,46 @@
 % 03d_anova.tex -- Owner: Romasha Guin
 % ANOVA + Tukey across 5 neighborhoods (~0.7 page).
+% Numbers come from R/05_anova.R.
 \subsection{Price Across Neighborhoods (One-Way ANOVA)}
+
+Does the average nightly price depend on where in Boston a listing is? We
+compare the five neighborhoods we chose in advance, which together have 1,484
+listings. Dorchester (mean \$220.34) and Roxbury (\$221.42) are the cheapest,
+Back Bay (\$324.98) and South End (\$328.18) sit in the middle, and Downtown
+(\$408.35) is the most expensive. The boxplots (Figure~\ref{fig:anova}, left)
+show the same order, although prices within each neighborhood vary a lot and the
+boxes overlap.
+
+\textbf{Assumption checks.} \emph{Independence:} questionable, since 1,226 of
+the 1,484 listings share a host with at least one other listing in this group.
+\emph{Normality:} prices are right-skewed in every neighborhood
+(Figure~\ref{fig:anova}, right), but the smallest group has 213 listings, so the
+group means should still be close to normal. \emph{Equal variance:} reasonable;
+the largest standard deviation over the smallest is $206.65/140.03 = 1.48$,
+which is below 2.
+
+\textbf{F-test.} We test $H_0$: all five mean prices are equal, against $H_a$:
+at least one mean differs. The result is $F = 66.02$ on 4 and 1,479 degrees of
+freedom, $p < 0.001$, so there is very strong evidence that mean price is not the
+same in all five neighborhoods. Neighborhood explains about 15\% of the variation
+in price.
+
+\begin{figure}[H]\centering
+  \includegraphics[width=0.48\textwidth]{05_anova_boxplot.pdf}\hfill
+  \includegraphics[width=0.48\textwidth]{05_anova_qq.pdf}
+  \caption{Nightly price by neighborhood (left) and normal Q-Q plots of price
+  within each neighborhood (right).}
+  \label{fig:anova}
+\end{figure}
+
+\textbf{Tukey comparisons.} At a 95\% family-wise confidence level, eight of the
+ten pairs differ significantly. The two that do not are Roxbury and Dorchester (a
+difference of \$1.07) and South End and Back Bay (\$3.19), which leaves three
+price tiers. The largest gap is between Downtown and Dorchester: Downtown
+listings average \$188.00 more per night (95\% CI \$152.09 to \$223.91). Even the
+smallest significant gap, Downtown over South End, is \$80.17 (95\% CI \$36.80 to
+\$123.54).
+
+Location clearly goes along with price, but these data are observational. The
+neighborhoods may also differ in the size and type of their listings, so we
+cannot say that location alone causes these gaps.
