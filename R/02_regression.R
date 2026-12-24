@@ -80,3 +80,10 @@ cat("\nResidual SD by guests accommodated (groups with 30+ listings):\n")
 grp <- table(listings$accommodates)
 keep <- as.numeric(names(grp[grp >= 30]))
 print(round(tapply(diag_df$resid, listings$accommodates, sd)[as.character(keep)], 1))
+
+# Linearity: mean price vs. the line's prediction at each number of guests
+cat("\nMean price and fitted price by guests accommodated:\n")
+print(round(cbind(mean_price = tapply(listings$price, listings$accommodates, mean),
+                  fitted     = tapply(diag_df$fitted, listings$accommodates, mean)), 1))
+big <- listings$accommodates >= 10
+cat("10+ guests: n =", sum(big), " mean residual =", round(mean(diag_df$resid[big]), 1), "\n")

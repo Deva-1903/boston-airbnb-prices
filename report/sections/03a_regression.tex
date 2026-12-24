@@ -25,7 +25,7 @@ the variation in price ($R^2 = 0.248$). For example, the estimated mean price of
 a four-guest listing is \$303.65 (95\% CI \$298.13 to \$309.18). The intercept
 (a listing for zero guests) has no practical meaning.
 
-\begin{figure}[H]\centering
+\begin{figure}[htbp]\centering
   \includegraphics[width=0.32\textwidth]{02_scatter.pdf}\hfill
   \includegraphics[width=0.32\textwidth]{02_residuals.pdf}\hfill
   \includegraphics[width=0.32\textwidth]{02_qq.pdf}
@@ -35,10 +35,11 @@ a four-guest listing is \$303.65 (95\% CI \$298.13 to \$309.18). The intercept
   \label{fig:reg}
 \end{figure}
 
-\textbf{Assumption checks.} \emph{Linearity:} mean price rises steadily up to
-about 10 guests, but the line overestimates the largest listings; the 132
-listings for 10 or more guests have an average residual of $-\$99$ (our
-\$1,000 cap may contribute to this). \emph{Independence:} questionable, since
+\textbf{Assumption checks.} \emph{Linearity:} only approximate. Mean price
+generally rises with capacity, but the line is too high at both ends: one-guest
+listings average \$91 against a predicted \$195, and the 132 listings for 10 or
+more guests have an average residual of $-\$99$ (our \$1,000 cap may contribute
+to this). \emph{Independence:} questionable, since
 many hosts run several listings and likely price them alike (Section~2).
 \emph{Equal variance:} violated. The residual plot (Figure~\ref{fig:reg}, middle) fans out: the residual
 standard deviation is \$57 for one-guest listings, \$145 for two-guest listings,
