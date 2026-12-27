@@ -42,3 +42,13 @@ print(round(tapply(listings$price, listings$superhost, skew), 2))
 host_n <- table(listings$host_id)
 cat("Listings whose host has more than one listing:",
     sum(host_n[host_n > 1]), "of", nrow(listings), "\n")
+
+# --- Monthly-stay rates (data concern in the Conclusions) ---------------
+# Some prices were quoted for a monthly stay; the raw file flags them.
+raw <- read.csv(gzfile("data/listings_raw_2026-09-19.csv.gz"), stringsAsFactors = FALSE)
+raw$price <- as.numeric(gsub("[$,]", "", raw$price))
+raw <- raw[!is.na(raw$price) & raw$price <= 1000, ]
+monthly <- grepl('"is_monthly_priced": true', raw$price_quote_raw, fixed = TRUE)
+cat("Monthly-rate prices:", sum(monthly), "of", nrow(raw), "\n")
+m <- tapply(raw$price[!monthly], raw$host_is_superhost[!monthly], mean)
+cat("Superhost minus non-Superhost without them:", round(m[["t"]] - m[["f"]], 2), "\n")
